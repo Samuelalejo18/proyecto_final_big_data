@@ -1,0 +1,115 @@
+/* Caja principal */
+.table-wrapper {
+  margin-top: 25px;
+  background: #ffffff;
+  padding: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+  border: 1px solid #d6e4ff;
+  max-width: 100%;
+}
+
+/* Tabla */
+.smart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Inter", sans-serif;
+    width: 100%;
+  table-layout: fixed; 
+}
+
+/* ===== HEADER AZUL REAL ===== */
+.smart-table thead {
+  background: #1e3a8a; /* Azul Navy */
+}
+
+.smart-table th {
+  padding: 14px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.smart-table th,
+.smart-table td {
+  white-space: normal;  /* 📌 PERMITE QUE EL TEXTO BAJE */
+  word-wrap: break-word; /* 📌 CORTA COORDENADAS LARGAS */
+  word-break: break-all;
+  max-width: 150px;  /* 📌 LIMITE GENERAL DE COLUMNA */
+}
+/* ===== FILAS ===== */
+.smart-table td {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fbff; /* Gris-Azul */
+  border-bottom: 1px solid #e3ecff;
+  transition: 0.25s ease;
+}
+
+/* Alternancia */
+.smart-table tbody tr:nth-child(even) td {
+  background: #eef4ff; /* Azul claro */
+}
+
+/* ===== HOVER AZUL AGRESIVO ===== */
+.smart-table tbody tr:hover td {
+  background: #2563eb !important; /* Azul fuerte */
+  color: #ffffff !important;
+  transform: scale(1.002);
+}
+
+/* ===== TOTAL ===== */
+.total-badge {
+  font-weight: 800;
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+  text-align: center;
+  padding: 8px 12px;
+  box-shadow: 0 0 10px rgba(29, 78, 216, 0.4);
+}
+
+.smart-table td:nth-child(6),
+.smart-table td:nth-child(7),
+.smart-table td:nth-child(8),
+.smart-table td:nth-child(9) {
+  max-width: 120px;   /* 📌 Columnas de coordenadas aún más pequeñas */
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.pagination-container button {
+  padding: 6px 12px;
+  border: none;
+  background: #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 40px;
+}
+
+.pagination-container button:hover {
+  background: #ccc;
+}
+
+.pagination-container button.active {
+  background: #5b5fef;
+  color: white;
+  font-weight: bold;
+}
+
+.pagination-container button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

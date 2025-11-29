@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NYC Taxi Analytics Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""/>
+
+</head>
+
+<body>
+
+  
+
+ 
+
+        <!-- CONTENIDO PRINCIPAL -->
+     
+
+      
+
+            <!-- MÉTRICAS SUPERIORES -->
+            <section class="stats-row">
+                <article class="stat-card">
+                    <h4>Book Trips</h4>
+                    <div class="stat-main">
+                        <span class="stat-value">1,000,000</span>
+                        <span class="stat-tag positive">+36.5%</span>
+                    </div>
+                    <p class="stat-desc">Viajes procesados del dataset 2016.</p>
+                </article>
+
+                <article class="stat-card">
+                    <h4>Viaje con propina</h4>
+                    <div class="stat-main">
+                        <span class="stat-value">{{tripsWithTip}}</span>
+                        <span class="stat-tag positive">+12.3%</span>
+                    </div>
+                    <p class="stat-desc">Proporción de viajes con propina registrada.</p>
+                </article>
+
+                <article class="stat-card">
+                    <h4>Avg. Fare</h4>
+                    <div class="stat-main">
+                        <span class="stat-value">${{promedioTarifa | number:'1.0-2' }}</span>
+                        <span class="stat-tag neutral">≈</span>
+                    </div>
+                    <p class="stat-desc">Tarifa promedio por viaje.</p>
+                </article>
+
+                <article class="stat-card">
+                    <h4>Total Earnings</h4>
+                    <div class="stat-main">
+                        <span class="stat-value">${{ totalRecaudado | number:'1.0-2' }} M</span>
+
+                        <span class="stat-tag positive">+47.8%</span>
+                    </div>
+                    <p class="stat-desc">Ingresos estimados para todos los viajes.</p>
+                </article>
+            </section>
+
+            <!-- GRID PRINCIPAL: GRÁFICAS + LATERAL -->
+            <section class="analytics-grid">
+
+                <!-- COLUMNA PRINCIPAL -->
+                <div class="analytics-main">
+                 
+
+        <article class="card map-card">
+            <header class="card-header">
+                <h3>Heatmap de actividad</h3>
+                <span class="badge">NYC 2016</span>
+            </header>
+
+            <!-- Mapa real con Leaflet -->
+            <div id="nycMap" class="map-leaflet"></div>
+
+            <div class="map-legend-leaflet">
+                <strong>Densidad de viajes</strong>
+                <div><span class="dot high"></span> Alta</div>
+                <div><span class="dot medium"></span> Media</div>
+                <div><span class="dot low"></span> Baja</div>
+            </div>
+        </article>
+
+                </div>
+
+                <!-- COLUMNA LATERAL -->
+                <aside class="analytics-side">
+
+                    <article class="card small-card">
+                        <header class="card-header">
+                            <h3>Payment Methods</h3>
+                        </header>
+                        <canvas id="chartPago"></canvas>
+                    </article>
+
+                    <article class="card small-card">
+                        <header class="card-header">
+                            <h3>Fares Clusters</h3>
+                        </header>
+                        <canvas id="chartClusters"></canvas>
+                    </article>
+
+                    <article class="card small-card">
+                        <header class="card-header">
+                            <h3>Top Zonas con Propina</h3>
+                        </header>
+                        <ul class="top-list">
+                            <li>
+                                <div>
+                                    <strong>Midtown Manhattan</strong>
+                                    <small>Propinas altas en viajes cortos nocturnos.</small>
+                                </div>
+                                <span class="pill">89% tip</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Upper East Side</strong>
+                                    <small>Clientes frecuentes, tickets medios.</small>
+                                </div>
+                                <span class="pill">82% tip</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>JFK Airport</strong>
+                                    <small>Viajes largos con tarifa fija.</small>
+                                </div>
+                                <span class="pill">78% tip</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>SoHo</strong>
+                                    <small>Alta rotación fin de semana.</small>
+                                </div>
+                                <span class="pill">75% tip</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                </aside>
+            </section>
+
+            <!-- PANEL DE PREDICCIÓN -->
+            <section class="prediction-section" id="prediction">
+                <article class="card prediction-card">
+                    <header class="card-header">
+                        <h3>Simulación del modelo – Probabilidad de Propina</h3>
+                        <span class="badge secondary">Clasificación binaria</span>
+                    </header>
+
+                    <div class="prediction-layout">
+
+                    
+
+                        <!-- RESULTADO -->
+                        <div class="prediction-result-panel">
+                            <h4>Resultado de la predicción</h4>
+                            <div id="prediction-result" class="prediction-result">
+                                Ingresa un viaje para estimar la probabilidad de propina.
+                            </div>
+                            <div class="prediction-note">
+                                <p>
+                                    *Esta simulación se basa en patrones encontrados en el dataset:
+                                    viajes nocturnos, de mayor distancia y pagados con tarjeta suelen
+                                    tener mayor probabilidad de propina.
+                                </p>
+                            </div>
+
+                            <!-- 🔥 NUEVO CONTENEDOR PEQUEÑO -->
+                            <div class="prediction-chart-wrapper">
+                                <canvas id="chartPropina" class="prediction-chart"></canvas>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </article>
+            </section>
+
+
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+</body>
+
+</html>

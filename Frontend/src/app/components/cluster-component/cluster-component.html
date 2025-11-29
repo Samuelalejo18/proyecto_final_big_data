@@ -1,0 +1,74 @@
+
+
+<div class="dashboard">
+  <h1 class="title">🚕 Clustering Analytics – NYC Taxi</h1>
+  <p class="subtitle">Visualización de patrones encontrados con machine learning</p>
+
+  <!-- TARJETAS -->
+  <div class="cards-grid">
+    <div class="card" *ngFor="let c of porcentajes">
+      <div class="card-title">Cluster {{ c.Cluster }}</div>
+      <div class="card-value">{{ c.count }}</div>
+      <div class="card-sub">{{ c.percentage | number:'1.0-2' }}%</div>
+    </div>
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div class="charts-section">
+
+    <!-- Distribución Clusters -->
+    <div class="chart-box">
+      <h3>Distribución de Clusters</h3>
+      <canvas id="chartClusters"></canvas>
+    </div>
+    
+
+    <!-- Promedio Tarifa por Cluster -->
+    <div class="chart-box">
+      <h3>Promedio de Tarifa por Cluster</h3>
+      <canvas id="chartPromedioCluster"></canvas>
+    </div>
+
+    <!-- Promedio por Hora -->
+    <div class="chart-box full">
+      <h3>Promedio de Tarifa por Hora</h3>
+      <canvas id="chartPromedioHora"></canvas>
+    </div>
+
+  </div>
+
+  <!-- TABLA -->
+  <h2 class="table-title">📄 Registros Clusterizados</h2>
+
+  <div class="table-wrapper" *ngIf="!loading; else load">
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Tarifa</th>
+          <th>Cluster</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of clusters">
+          <td>{{ item.hour }}</td>
+          <td>${{ item.fare_amount }}</td>
+          <td>{{ item.Cluster }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Loading -->
+  <ng-template #load>
+    <div class="loader">Cargando datos...</div>
+  </ng-template>
+
+  <!-- Paginación -->
+  <div class="pagination">
+    <button (click)="prev()" [disabled]="page===1">⬅ Anterior</button>
+    <span>Página {{ page }} / {{ totalPages }}</span>
+    <button (click)="next()" [disabled]="page===totalPages">Siguiente ➡</button>
+  </div>
+
+</div>

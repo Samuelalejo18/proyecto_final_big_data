@@ -1,0 +1,75 @@
+<div class="table-wrapper">
+  <table class="table smart-table">
+    <thead>
+      <tr>
+        <th>Proveedor</th>
+        <th>Fecha Recogida</th>
+        <th>Fecha Destino</th>
+        <th>Pasajeros</th>
+        <th>Distancia (mi)</th>
+        <th>Lat Origen</th>
+        <th>Lon Origen</th>
+        <th>Lat Destino</th>
+        <th>Lon Destino</th>
+        <th>Tarifa Base</th>
+        <th>Extra</th>
+        <th>Impuesto MTA</th>
+        <th>Propina</th>
+        <th>Peajes</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let trip of taxis">
+        <td>{{ trip.VendorID }}</td>
+        <td>{{ trip.tpep_pickup_datetime | date:'yyyy-MM-dd' }}</td>
+        <td>{{ trip.tpep_dropoff_datetime | date:'yyyy-MM-dd' }}</td>
+        <td>{{ trip.passenger_count }}</td>
+        <td>{{ trip.trip_distance }}</td>
+
+        <td>{{ trip.pickup_latitude  | number:'1.2-2' }}</td>
+        <td>{{ trip.pickup_longitude | number:'1.2-2' }}</td>
+        <td>{{ trip.dropoff_latitude | number:'1.2-2' }}</td>
+        <td>{{ trip.dropoff_longitude | number:'1.2-2' }}</td>
+
+        <td>${{ trip.fare_amount }}</td>
+        <td>${{ trip.extra }}</td>
+        <td>${{ trip.mta_tax }}</td>
+        <td>${{ trip.tip_amount }}</td>
+        <td>${{ trip.tolls_amount }}</td>
+        <td class="total-badge">${{ trip.total_amount }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+<!-- PAGINACIÓN -->
+<!-- <div class="pagination">
+  <button (click)="prev()" [disabled]="page === 1">⬅ Anterior</button>
+
+  <span>Página {{ page }} de {{ totalPages }}</span>
+
+  <button (click)="next()" [disabled]="page === totalPages">Siguiente ➡</button>
+</div> -->
+
+
+<div class="pagination-container">
+
+  <button (click)="first()" [disabled]="page === 1">« Primero</button>
+  <button (click)="prev()"  [disabled]="page === 1">‹ Anterior</button>
+
+  <ng-container *ngFor="let p of getPageNumbers()">
+    <button
+      (click)="goToPage(p)"
+      [class.active]="p === page">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <button (click)="next()" [disabled]="page === totalPages">Siguiente ›</button>
+  <button (click)="last()" [disabled]="page === totalPages">Último »</button>
+
+</div>
+
+
+</div>
